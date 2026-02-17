@@ -1,0 +1,31 @@
+<div class="panel">
+  <h2>Panel de {{ rolActual }}</h2>
+  <p>Alumno: {{ nombreAlumno }} - Matrícula: {{ matricula }}</p>
+
+  <hr>
+
+  <div *ngIf="rolActual === 'Alumno'">
+    <h3>Programas Disponibles de Servicio Social</h3>
+    <div class="programas-container">
+      <div class="programa-card" *ngFor="let programa of programasDisponibles">
+        <div class="programa-header">
+          <h4>{{ programa.nombre }}</h4>
+          <span class="estado-badge">{{ programa.estado }}</span>
+        </div>
+        <p class="programa-descripcion">{{ programa.descripcion }}</p>
+        <div class="programa-footer">
+          <span class="horas">Horas: {{ programa.horas }}</span>
+          <button (click)="seleccionarPrograma(programa)" class="btn-seleccionar">Seleccionar</button>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <h3>Mis Trámites</h3>
+    <button>Servicio Social</button>
+    <button>Residencias</button>
+  </div>
+
+  <br>
+  <button (click)="salir()" style="color: red;">Cerrar Sesión</button>
+</div>
